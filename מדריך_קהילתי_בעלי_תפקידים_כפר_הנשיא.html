@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>מדריך קהילתי - בעלי תפקידים בכפר הנשיא</title>
+<meta name="apple-mobile-web-app-title" content="מדריך קהילתי - כפר הנשיא">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="מדריך קהילתי - בעלי תפקידים בכפר הנשיא">
+<meta property="og:description" content="חיפוש מהיר: למי לפנות בקיבוץ בכל נושא ובעיה.">
+<meta name="theme-color" content="#F7F3E9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F3E9;
+    --paper-dark:#EEE7D6;
+    --ink:#2B3324;
+    --field:#3D4F35;
+    --field-deep:#28331F;
+    --wheat:#C9A227;
+    --rust:#A8461D;
+    --line:#D8CFB4;
+    --card-shadow: 0 1px 0 rgba(43,51,36,0.06), 0 8px 20px -12px rgba(43,51,36,0.35);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Heebo', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body{
+    min-height:100vh;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(43,51,36,0.06) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:0 18px 60px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    padding:24px 0 18px;
+    text-align:center;
+  }
+
+  .logo{
+    width:120px;
+    height:120px;
+    object-fit:contain;
+    margin:0 auto 8px;
+    display:block;
+    filter:drop-shadow(0 4px 8px rgba(43,51,36,0.15));
+  }
+
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    color:var(--field);
+    font-weight:600;
+    text-transform:uppercase;
+    opacity:0.75;
+  }
+
+  h1{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:900;
+    font-size:30px;
+    line-height:1.2;
+    margin:6px 0 4px;
+    color:var(--field-deep);
+  }
+
+  h1.main-title{
+    font-size:26px;
+  }
+
+  h2.sub-title{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:700;
+    font-size:20px;
+    margin:0 0 8px;
+    color:var(--field-deep);
+  }
+
+  header p.sub{
+    margin:0 auto;
+    max-width:420px;
+    font-size:14.5px;
+    color:#5b6350;
+    line-height:1.5;
+  }
+
+  /* ---------- Search ---------- */
+  .search-box{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--paper);
+    padding:14px 0 10px;
+    margin-bottom:4px;
+  }
+
+  .search-box::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:14px;
+    background:linear-gradient(var(--paper), transparent);
+    transform:translateY(100%);
+    pointer-events:none;
+  }
+
+  .search-shell{
+    position:relative;
+    background:#fff;
+    border:2px solid var(--field-deep);
+    border-radius:14px;
+    box-shadow:var(--card-shadow);
+    display:flex;
+    align-items:center;
+    padding:4px 6px 4px 14px;
+  }
+
+  .search-shell svg{ flex-shrink:0; opacity:0.55; }
+
+  #search{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-family:'Heebo', sans-serif;
+    font-size:16.5px;
+    padding:12px 10px;
+    color:var(--ink);
+  }
+  #search::placeholder{ color:#9aa08a; }
+
+  #clearBtn{
+    border:none;
+    background:var(--paper-dark);
+    color:var(--field-deep);
+    width:30px; height:30px;
+    border-radius:50%;
+    font-size:15px;
+    cursor:pointer;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  #clearBtn.show{ display:flex; }
+
+  .hint-line{
+    font-size:12.5px;
+    color:#7c8268;
+    padding:8px 4px 2px;
+    min-height:18px;
+  }
+  .hint-line b{ color:var(--rust); font-weight:600; }
+
+  /* ---------- Category chips ---------- */
+  .chips{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:6px 2px 14px;
+    scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{ display:none; }
+
+  .chip{
+    flex-shrink:0;
+    font-size:13px;
+    font-weight:500;
+    padding:7px 15px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    color:var(--field);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all .15s ease;
+  }
+  .chip.active{
+    background:var(--field-deep);
+    border-color:var(--field-deep);
+    color:#fff;
+  }
+
+  .scroll-hint{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    font-size:11px;
+    color:#9aa08a;
+    margin:-6px 0 10px;
+  }
+  .scroll-hint svg{
+    animation: nudge 1.4s ease-in-out infinite;
+  }
+  @keyframes nudge{
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+  }
+
+  /* ---------- Result cards ---------- */
+  #results{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:6px;
+  }
+
+  .card{
+    position:relative;
+    background:#fff;
+    border-radius:10px;
+    padding:18px 20px 16px;
+    box-shadow:var(--card-shadow);
+    border-right:5px solid var(--field);
+    animation: rise .28s ease both;
+  }
+  .card.best-match{ border-right-color:var(--rust); }
+
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .card-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+  }
+
+  .role-name{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:700;
+    font-size:19px;
+    color:var(--field-deep);
+    margin:0;
+  }
+
+  .stamp{
+    flex-shrink:0;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.03em;
+    color:var(--wheat);
+    border:1.5px solid var(--wheat);
+    border-radius:999px;
+    padding:3px 10px;
+    transform:rotate(-3deg);
+    white-space:nowrap;
+  }
+
+  .essence{
+    font-size:14px;
+    color:#454f3c;
+    line-height:1.55;
+    margin:6px 0 12px;
+  }
+
+  .meta-row{
+    display:flex;
+    gap:8px;
+    font-size:12.5px;
+    color:#6d7460;
+    margin-bottom:6px;
+    align-items:flex-start;
+  }
+  .meta-row .k{ flex-shrink:0; font-weight:600; color:var(--field); min-width:74px; }
+
+  .contact-line{
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px dashed var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .contact-line .who{
+    font-size:14px;
+    font-weight:600;
+    color:var(--field-deep);
+    display:block;
+  }
+  .contact-detail{
+    font-size:12px;
+    color:#7c8268;
+    margin-top:2px;
+  }
+  .contact-actions{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .contact-actions a{
+    font-size:16px;
+    color:#fff;
+    background:var(--field);
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    transition:transform .12s ease;
+  }
+  .contact-actions a:active{ transform:scale(0.92); }
+  .contact-actions a.wa{ background:transparent; padding:0; }
+  .contact-actions a.mail{ background:#5b6350; }
+  .contact-missing{
+    font-size:12.5px;
+    color:#b45;
+    font-weight:600;
+  }
+
+  .empty-state{
+    text-align:center;
+    padding:50px 20px;
+    color:#7c8268;
+  }
+  .empty-state .big{ font-size:32px; margin-bottom:8px; }
+
+  footer{
+    text-align:center;
+    font-size:11.5px;
+    color:#9aa08a;
+    padding-top:30px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="data:image/png;base64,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" alt="לוגו כפר הנשיא">
+    <div class="eyebrow">כפר הנשיא</div>
+    <h1 class="main-title">מדריך קהילתי קיבוץ כפר הנשיא</h1>
+    <h2 class="sub-title">למי לפנות?</h2>
+    <p class="sub">כתבו מה קרה או מה אתם צריכים — ונפנה אתכם לבעל/ת התפקיד הנכונים.</p>
+  </header>
+
+  <div class="search-box">
+    <div class="search-shell">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#2B3324" stroke-width="2"/><path d="M21 21L16.5 16.5" stroke="#2B3324" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="text" placeholder="לדוגמה: תקלה בברז, נרשמים לחוג, שאלה על הבריכה..." autocomplete="off">
+      <button id="clearBtn" onclick="clearSearch()">✕</button>
+    </div>
+    <div class="hint-line" id="hintLine">מציג/ה את כל בעלי התפקידים</div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+  <div class="scroll-hint">
+    <span>גללו לעוד תחומים</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#9aa08a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div id="results"></div>
+
+  <footer>רשימה זו מתעדכנת על ידי הקהילה · גרסת תצוגה מקדימה</footer>
+</div>
+
+<script>
+/* ============================================================
+   נתוני בעלי התפקידים
+   -----------------------------------------------------------
+   זהו מקור הנתונים היחיד של האפליקציה. ברגע שהמסמך השיתופי
+   ("רשימת בעלי תפקידים – כפר הנשיא") יהיה מלא, יש להחליף/להוסיף
+   כאן אובייקטים בהתאם - לכל בעל/ת תפקיד: role, category, essence,
+   hours, whenToContact, contactName, contactPhone, keywords (מערך).
+   שורות שמסומנות isDemo:true הן דוגמאות בלבד להמחשת המבנה,
+   ויש להסיר אותן כשהנתונים האמיתיים ייכנסו.
+   ============================================================ */
+const ROLES = [
+  {
+    role: "נעמי בן אמוץ – אחראית על הדואר",
+    category: "מזכירות",
+    essence: "חלוקת דואר לחברי הקיבוץ.",
+    hours: "שני ורביעי, 09:00–12:00.",
+    whenToContact: "בעת שאלות לגבי חבילות. ניתן לפנות בשעות הפעילות, ומחוצה להן בוואטסאפ.",
+    contacts: [{ name: "נעמי בן אמוץ", phone: "054-8173797" }],
+    keywords: ["דואר","חבילות"],
+    isDemo: false
+  },
+  {
+    role: "אליה צוקר – אחראית פנסיות וביטוח בריאות קולקטיבי",
+    category: "פנסיה וביטוח",
+    essence: "מעקב אחר הפקדות הפנסיה של חברי הקיבוץ, סיוע ומידע לפנסיונרים בנוגע לפנסיה וביטוח הבריאות של הקיבוץ.",
+    hours: "ימי ב', 08:00–13:00 בתיאום מראש. ניתן לפנות גם בשאר השבוע בוואטסאפ/טלפון.",
+    whenToContact: "לקראת פרישה, סיוע בירוקרטי (טופס 101, טופס 106), הצטרפות לביטוח הבריאות הקולקטיבי.",
+    contacts: [{ name: "אליה צוקר", phone: "052-5823336", email: "pensia@kh-accounts.org.il" }],
+    keywords: ["פנסיה","ביטוח בריאות","קצבה"],
+    isDemo: false
+  },
+  {
+    role: "דליה בוסקילה – מזכירה טכנית",
+    order: 5,
+    category: "מזכירות",
+    essence: "נותנת שירות ותמיכה להנהלת הקהילה והקיבוץ, מרכזת ומפיצה מידע לציבור ומתאמת פגישות בין בעלי תפקידים. מטפלת בפניות חברים ותושבים (אישורים שונים) ומהווה קשר מול המועצה וגורמי חוץ.",
+    hours: "א'–ה', 07:30–13:00.",
+    whenToContact: "בקשה לאישורים שונים, תיאום פגישות עם בעלי תפקידים, מידע כללי, עדכון נתוני תושבים.",
+    contacts: [{ name: "דליה בוסקילה", phone: "053-7399073", email: "office.mng@kh-accounts.org.il" }],
+    keywords: ["אישור","פגישה","מזכירות","מידע","תיאום","נתוני תושבים"],
+    isDemo: false
+  },
+  {
+    role: "רותם הלפר – מנהלת מערכת החינוך (מלידה ועד י\"ב)",
+    order: 7,
+    category: "חינוך",
+    essence: "מובילה ומנהלת את מערכת החינוך מלידה עד י\"ב בהיבט הפדגוגי, הארגוני והתקציבי, כולל ניהול צוותי חינוך ועבודה מול הורים, הנהלת הקיבוץ והמועצה. אחראית להבטחת איכות המענים החינוכיים ולניהול המערכת בשגרה ובחירום.",
+    hours: "א'–ה' 07:00–17:00. במקרים דחופים – בכל שעות היממה.",
+    whenToContact: "רישום ושיבוץ למסגרות חינוך, סוגיות רווחת ילדים, פניות בנושאי צוותי חינוך, בקשות/הצעות/תלונות/משוב, חירום במערכת החינוך, שאלות לגבי נהלים ותשלומים.",
+    contacts: [{ name: "רותם הלפר", phone: "052-5602404", email: "kidz488@gmail.com" }],
+    keywords: ["חינוך","גנים","פעוטון","תינוקייה","גן ילדים","צהרון","קייטנה","ילדים","נוער","רישום","שיבוץ","תשלומים"],
+    isDemo: false
+  },
+  {
+    role: "מירי נחושתן – מנהלת רווחה ובריאות",
+    category: "רווחה ובריאות",
+    essence: "אחראית על ניהול, תיאום ופיתוח תחומי הרווחה והבריאות בקהילה, ומהווה כתובת מרכזית לפניות, ליווי, הכוונה וסיוע בנושאים אלו. בתחום פועלים גם מטפלי שטח ומזכירה רפואית (ראו כרטיסים נפרדים).",
+    hours: "קבלה בתיאום מראש; במקרים דחופים ניתן לפנות בכל שעה.",
+    whenToContact: "המרפאה, \"המפגש\", סיעוד ושירותים תומכים, צרכים מיוחדים, מיצוי זכויות, קשר עם גורמי הרווחה במועצה.",
+    contacts: [{ name: "מירי נחושתן", phone: "050-3303050", email: "revaha@kh-accounts.org.il" }],
+    keywords: ["רווחה","בריאות","מרפאה","המפגש","סיעוד","צרכים מיוחדים","מטפלי שטח","ותיקים","ביקורי בית","מיצוי זכויות","ליווי"],
+    isDemo: false
+  },
+  {
+    role: "מטפלי שטח – רווחה (ביקורי ותיקים)",
+    category: "רווחה ובריאות",
+    essence: "קשר שוטף עם הוותיקים בקיבוץ וסיוע ראשוני במקרי חירום.",
+    hours: "גמיש.",
+    whenToContact: "כשנדרשים הקשבה וסיוע לוותיק, עדכון על מצבו, או סיוע ראשוני במצב חירום.",
+    contacts: [
+      { name: "צילה בן רשף", phone: "050-7955902" },
+      { name: "דודי פוקס", phone: "050-8434397" }
+    ],
+    keywords: ["רווחה","בריאות","מטפלי שטח","ותיקים","ביקורי בית","ליווי"],
+    isDemo: false
+  },
+  {
+    role: "מור לניאדו – מזכירה רפואית",
+    category: "רווחה ובריאות",
+    essence: "מזכירה רפואית התומכת במרפאת הכללית שבקיבוץ.",
+    hours: "יום א' 13:30–16:30. ימים ב'+ד' 08:00–14:00.",
+    whenToContact: "תיאום תורים ופניות למרפאה.",
+    contacts: [{ name: "מור לניאדו", phone: "04-6914962", email: "zamorlan@clalit.org.il" }],
+    keywords: ["בריאות","רופא","בדיקות","תרופות","מרפאה","אחות"],
+    isDemo: false
+  },
+  {
+    role: "רביטל זיו – מנהלת משאבי אנוש",
+    category: "משאבי אנוש",
+    essence: "אחראית על כלל נושאי משאבי האנוש: גיוס, שימור וסיום עבודה, דיני עבודה, שכר, הדרכות ופיתוח עובדים ועבודה שוטפת מול הנהלות ומנהלים. מסייעת לחברים גם בכתיבת קורות חיים ובחיפוש עבודה.",
+    hours: "ימי שני.",
+    whenToContact: "בנושאי גיוס, שכר, קורות חיים וחיפוש עבודה.",
+    contacts: [{ name: "רביטל זיו", phone: "052-3717136", email: "masha@kh-accounts.org.il" }],
+    keywords: ["עבודה","ייעוץ","קורות חיים","קריירה","שכר","גיוס"],
+    isDemo: false
+  },
+  {
+    role: "סיארי – אחראית על בית בלונד",
+    category: "השכרה ואירוח",
+    essence: "אחראית על תחזוקת והזמנות חדרים בבית בלונד.",
+    hours: "לפנות בוואטסאפ.",
+    whenToContact: "הזמנת חדרים בבית בלונד.",
+    contacts: [{ name: "סיארי", phone: "054-613-7343" }],
+    keywords: ["חדרים","השכרה","אירוח","בית בלונד"],
+    isDemo: false
+  },
+  {
+    role: "גיא וגנר – מנהל נוי",
+    order: 9,
+    category: "גינון וחצרנות",
+    essence: "אחראי על גינון בשטחים הציבוריים ועל איסוף גזם ופסולת גושית מנקודות האיסוף.",
+    hours: "קיץ: א'–ה' 06:00–14:00. חורף: א'–ה' 07:00–15:00.",
+    whenToContact: "תקלות השקיה או מפגעים בגינון הציבורי, הצעות לשיפור בגינון הציבורי.",
+    contacts: [{ name: "גיא וגנר", phone: "050-7457135" }],
+    keywords: ["גינון","נוי","עץ","עצים","מים","השקיה","פסולת","גזם"],
+    isDemo: false
+  },
+  {
+    role: "נתן ברק – רב\"ש, רכז ביטחון שוטף",
+    category: "ביטחון",
+    essence: "ניהול מערך האבטחה בקיבוץ וטיפול באירועים פליליים או ביטחוניים. אחראי גם על תקינות מרכיבי הביטחון ביישוב, כגון גדרות, תאורה, מצלמות, רכבי ביטחון ונשקייה.",
+    hours: "זמינות 24/7.",
+    whenToContact: "כל אירוע החורג מהשגרה – ביטחוני, פלילי, הפרת חוק במרחב הציבורי, תקלות במרכיבי ביטחון.",
+    contacts: [{ name: "נתן ברק", phone: "050-5068651", email: "natanbarak0073@gmail.com" }],
+    keywords: ["ביטחון","אבטחה","רב\"ש","שערים","שער","גדר ביטחון","תאורת ביטחון","דיווח","גניבה","פשיעה"],
+    isDemo: false
+  },
+  {
+    role: "הנהלת חשבונות",
+    order: 6,
+    category: "כספים וחשבונות",
+    essence: "ניהול שוטף של המערכת הפיננסית של הקהילה והתאגידים העסקיים שלה (חקלאות, תעשייה ועסקים קטנים): הנהלת חשבונות של עסקי הקיבוץ, טיפול בחברי הקיבוץ, גבייה ותשלומים.",
+    hours: "א'–ה', 09:00–16:00.",
+    whenToContact: "חסאן הייב (רו\"ח, מנהל חשבונות ראשי) – חשבונות ענפים ועבודה מול רשויות. מירב פלג – לקוחות, חברים, תושבים, תקציב אישי, תשלום מקומי. סברינה מריץ – ספקים. אביבה אפשטיין – אשראי וטופס 106.",
+    contacts: [
+      { name: "חסאן הייב", email: "racheli@kh-accounts.org.il" },
+      { name: "מירב פלג", email: "merav@kh-accounts.org.il" },
+      { name: "סברינה מריץ", email: "sab@kh-accounts.org.il" },
+      { name: "אביבה אפשטיין", email: "aviva@kh-accounts.org.il" },
+      { name: "פלאפון הנה\"ח (כללי, גם בוואטסאפ)", phone: "050-5780098" }
+    ],
+    keywords: ["הנהלת חשבונות","הנה\"ח","תקציב אישי","חשבונות","ספקים","מיסים","מיסי קהילה","ועד מקומי","תשלומים"],
+    isDemo: false
+  },
+  {
+    role: "ריטה ראובנוב – מנהלת תשתיות",
+    category: "תשתיות ובינוי",
+    essence: "מובילה פרויקטי בנייה ותשתיות ונותנת שירות שוטף לענפי המשק והקהילה. אחראית גם לאחזקת תשתיות מוניציפליות, עדכון מפות, חשמל סולארי, הדברה וטיפול בקבלנים.",
+    hours: "א'–ה' 09:00–17:00.",
+    whenToContact: "תקלה או בעיה בכל אחת מהמערכות בתחום הבינוי והתשתיות.",
+    contacts: [{ name: "ריטה ראובנוב", phone: "050-7509235", email: "rita@kh-accounts.org.il" }],
+    keywords: ["תקלה","תקלות","תשתיות","בינוי","פרויקט","חשמל","הדברה","ביוב","הוט","אינטרנט","כבלים","מים","כבישים","כביש"],
+    isDemo: false
+  },
+  {
+    role: "עדי – ניהול משרד תשתיות",
+    category: "תשתיות ובינוי",
+    essence: "מענה שוטף ותמיכה אדמיניסטרטיבית לענף התשתיות ומשמשת דוברת הענף לציבור. מכינה ועוקבת אחר דו\"חות וחשבונות בתחומי חשמל, מים, סולארי, תקשורת, סולר וגז.",
+    hours: "לא צוין – יש להשלים.",
+    whenToContact: "תקלה באחת מהמערכות בענף התשתיות.",
+    contacts: [{ name: "עדי", phone: "054-4442083" }],
+    keywords: ["תשתיות","חשמל","מים","סולארי","תקשורת","סולר","גז","דוחות","חשבונות","תקלה","ביוב","הוט","אינטרנט","כבלים","כבישים","כביש"],
+    isDemo: false
+  },
+  {
+    role: "יוסי כץ – יו\"ר ועד הנהלה",
+    order: 1,
+    category: "הנהלה",
+    essence: "עומד בראש ועד ההנהלה של הקיבוץ ומוביל את קבלת ההחלטות המרכזיות של הקהילה. נבחר על ידי האסיפה בקלפי.",
+    hours: "בתיאום מראש.",
+    whenToContact: "נושאים עקרוניים או ערעורים ברמת ועד ההנהלה.",
+    contacts: [{ name: "יוסי כץ" }],
+    keywords: ["הנהלה","יו\"ר","ועד הנהלה"],
+    isDemo: false
+  },
+  {
+    role: "ליאור סייג – מנכ\"ל",
+    order: 4,
+    category: "הנהלה",
+    essence: "ניהול שוטף של הקיבוץ והתאגידים העסקיים שלו, ואחריות על מנהלי המחלקות המקצועיים.",
+    hours: "בתיאום מראש מול מזכירות (דליה בוסקילה).",
+    whenToContact: "נושאים ניהוליים כלל-קיבוציים.",
+    contacts: [{ name: "ליאור סייג", phone: "052-8514163", email: "ceo@kh-accounts.org.il" }],
+    keywords: ["מנכ\"ל","ניהול"],
+    isDemo: false
+  },
+  {
+    role: "מיכל זנדני – מנהלת קהילה ומזכירת ועד מקומי",
+    order: 3,
+    category: "קהילה",
+    essence: "ניהול כולל של חיי החברה והשירותים המוניציפליים, תוך יישום המדיניות שנקבעה על ידי אסיפת הקיבוץ, ההנהלה והועד המקומי.",
+    hours: "בתיאום מראש מול מזכירות (דליה בוסקילה).",
+    whenToContact: "נושאי קהילה כלליים שאינם מכוסים על ידי בעל תפקיד ספציפי.",
+    contacts: [{ name: "מיכל זנדני", phone: "050-2323043", email: "kehila@kh-accounts.org.il" }],
+    keywords: ["קהילה","ניהול קהילה","ועד מקומי"],
+    isDemo: false
+  },
+  {
+    role: "כרמל בן חורין – רכז/ת צמיחה דמוגרפית",
+    order: 10,
+    category: "צמיחה דמוגרפית וקליטה",
+    essence: "אחראי/ת על תחום הצמיחה הדמוגרפית והקליטה בקיבוץ.",
+    hours: "בתיאום מראש.",
+    whenToContact: "שאלות בנושא קליטת חברים חדשים וצמיחה דמוגרפית.",
+    contacts: [{ name: "כרמל בן חורין", phone: "050-6620242" }],
+    keywords: ["קליטה","צמיחה דמוגרפית","חברים חדשים"],
+    isDemo: false
+  },
+  {
+    role: "כרמל בן חורין – ניהול והשכרת דירות ונכסים עסקיים",
+    order: 11,
+    category: "השכרה ואירוח",
+    essence: "אחריות על השכרת הדירות וניהול הקשר מול השוכרים.",
+    hours: "בתיאום מראש.",
+    whenToContact: "תושבים חדשים, השכרת דירות, תקלות בנכס המושכר, חידוש חוזה.",
+    contacts: [{ name: "כרמל בן חורין", phone: "050-6620242" }],
+    keywords: ["דירה","השכרה","עסקים"],
+    isDemo: false
+  },
+  {
+    role: "יותם בריסקין – מתכנן/ת הישוב",
+    category: "תכנון",
+    essence: "אחראי על תכנון הבינוי והפיתוח הפיזי של הישוב, ומשתתף בוועדת התכנון מתוקף התפקיד.",
+    hours: "בתיאום מראש.",
+    whenToContact: "נושאי תכנון ובינוי בישוב.",
+    contacts: [{ name: "יותם בריסקין", phone: "050-2278249" }],
+    keywords: ["תכנון","בינוי","ועדת תכנון"],
+    isDemo: false
+  },
+  {
+    role: "ליאת חן – רכז/ת תרבות",
+    order: 8,
+    category: "פנאי ותרבות",
+    essence: "אחראית על תיאום ותפעול פעילויות התרבות בקיבוץ.",
+    hours: "גמיש.",
+    whenToContact: "אירועי תרבות ופעילויות פנאי.",
+    contacts: [{ name: "ליאת חן", phone: "052-6640855" }],
+    keywords: ["תרבות","אירועים","פעילויות"],
+    isDemo: false
+  }
+];
+
+
+/* ============================================================
+   מנוע חיפוש — התאמת מילות מפתח, ללא קריאה ל-AI חיצוני
+   ============================================================ */
+function normalize(str){
+  return (str || "").toLowerCase().trim();
+}
+
+function scoreRole(role, query){
+  if(!query) return 0;
+  const q = normalize(query);
+  const qWords = q.split(/\s+/).filter(Boolean);
+  let score = 0;
+
+  const fieldsWeighted = [
+    [role.role, 5],
+    [role.category, 2],
+    [role.essence, 1],
+    [role.whenToContact, 2],
+  ];
+
+  qWords.forEach(w => {
+    fieldsWeighted.forEach(([text, weight]) => {
+      if(normalize(text).includes(w)) score += weight;
+    });
+    role.keywords.forEach(kw => {
+      const nkw = normalize(kw);
+      if(nkw === w) score += 8;
+      else if(nkw.includes(w) || w.includes(nkw)) score += 4;
+    });
+  });
+
+  return score;
+}
+
+function getFiltered(query, category){
+  let list = ROLES.map(r => ({...r, _score: scoreRole(r, query)}));
+
+  if(category){
+    list = list.filter(r => r.category === category);
+  }
+
+  if(query){
+    list = list.filter(r => r._score > 0);
+    list.sort((a,b) => b._score - a._score);
+  } else {
+    list.sort((a,b) => (a.order ?? 100) - (b.order ?? 100));
+  }
+  return list;
+}
+
+/* ============================================================
+   רינדור ממשק
+   ============================================================ */
+let activeCategory = null;
+
+function renderChips(){
+  const cats = [...new Set(ROLES.map(r => r.category))];
+  const chipsEl = document.getElementById('chips');
+  chipsEl.innerHTML = '';
+
+  const allChip = document.createElement('div');
+  allChip.className = 'chip' + (activeCategory === null ? ' active' : '');
+  allChip.textContent = 'הכול';
+  allChip.onclick = () => { activeCategory = null; render(); };
+  chipsEl.appendChild(allChip);
+
+  cats.forEach(cat => {
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (activeCategory === cat ? ' active' : '');
+    chip.textContent = cat;
+    chip.onclick = () => { activeCategory = (activeCategory === cat ? null : cat); render(); };
+    chipsEl.appendChild(chip);
+  });
+}
+
+function escapeHtml(s){
+  return (s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function telHref(phone){
+  return 'tel:' + (phone || '').replace(/[^0-9+]/g, '');
+}
+
+function waHref(phone){
+  let digits = (phone || '').replace(/[^0-9]/g, '');
+  if(digits.startsWith('0')) digits = '972' + digits.slice(1);
+  return 'https://wa.me/' + digits;
+}
+
+function render(){
+  const query = document.getElementById('search').value;
+  const clearBtn = document.getElementById('clearBtn');
+  clearBtn.classList.toggle('show', query.length > 0);
+
+  const list = getFiltered(query, activeCategory);
+  const hintLine = document.getElementById('hintLine');
+  const resultsEl = document.getElementById('results');
+
+  if(query){
+    hintLine.innerHTML = list.length
+      ? `נמצאו <b>${list.length}</b> התאמות עבור "${escapeHtml(query)}"`
+      : `לא נמצאה התאמה עבור "${escapeHtml(query)}"`;
+  } else {
+    hintLine.textContent = activeCategory ? `מציג/ה תפקידים בקטגוריית "${activeCategory}"` : 'מציג/ה את כל בעלי התפקידים';
+  }
+
+  renderChips();
+
+  if(list.length === 0){
+    resultsEl.innerHTML = `
+      <div class="empty-state">
+        <div class="big">🔍</div>
+        <div>לא מצאנו התאמה. נסו לתאר במילים אחרות,<br>או פני/ה ישירות למזכירות הקיבוץ.</div>
+      </div>`;
+    return;
+  }
+
+  resultsEl.innerHTML = list.map((r, i) => {
+    const contacts = r.contacts && r.contacts.length
+      ? r.contacts
+      : [{ name: r.contactName, phone: r.contactPhone, email: r.contactEmail }];
+
+    const WA_ICON = `<svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16.004 3C9.376 3 4 8.373 4 15c0 2.34.652 4.527 1.785 6.393L4 29l7.79-1.744A11.94 11.94 0 0016.004 27C22.632 27 28 21.627 28 15S22.632 3 16.004 3z" fill="#25D366"/><path d="M22.1 19.2c-.29.82-1.45 1.5-2.38 1.7-.63.13-1.46.24-4.24-.91-3.56-1.47-5.85-5.06-6.03-5.3-.18-.24-1.44-1.92-1.44-3.66 0-1.74.9-2.6 1.23-2.95.29-.31.7-.45 1.11-.45.13 0 .25.01.36.02.31.01.47.03.68.5.29.66.99 2.4 1.07 2.58.08.18.13.39.02.62-.1.24-.15.39-.3.6-.15.2-.31.36-.46.53-.15.17-.31.35-.14.65.18.31.79 1.31 1.7 2.12 1.17 1.04 2.13 1.37 2.45 1.51.24.11.53.09.72-.12.24-.27.53-.71.83-1.15.21-.31.47-.35.79-.23.32.12 2.05.97 2.4 1.14.35.18.58.26.67.41.09.15.09.85-.2 1.66z" fill="#fff"/></svg>`;
+
+    const contactLines = contacts.map(c => {
+      if(!c.name) return '';
+      const hasRealPhone = c.phone && c.phone !== 'יש להשלים' && c.phone !== 'יעודכן';
+      const actions = [];
+      if(hasRealPhone){
+        actions.push(`<a href="${telHref(c.phone)}" title="חיוג" aria-label="חיוג ל${escapeHtml(c.name)}">📞</a>`);
+        actions.push(`<a class="wa" href="${waHref(c.phone)}" target="_blank" rel="noopener" title="וואטסאפ" aria-label="וואטסאפ ל${escapeHtml(c.name)}">${WA_ICON}</a>`);
+      }
+      if(c.email){
+        actions.push(`<a class="mail" href="mailto:${escapeHtml(c.email)}" title="מייל" aria-label="מייל ל${escapeHtml(c.name)}">✉️</a>`);
+      }
+      if(actions.length === 0) return '';
+      const actionsHtml = `<div class="contact-actions">${actions.join('')}</div>`;
+      const detailParts = [];
+      if(hasRealPhone) detailParts.push(c.phone);
+      if(c.email) detailParts.push(c.email);
+      const detailHtml = detailParts.length ? `<div class="contact-detail">${escapeHtml(detailParts.join(' · '))}</div>` : '';
+      return `
+      <div class="contact-line">
+        <div><span class="who">${escapeHtml(c.name)}</span>${detailHtml}</div>
+        ${actionsHtml}
+      </div>`;
+    }).join('');
+
+    return `
+    <div class="card ${query && i === 0 && r._score > 0 ? 'best-match' : ''}">
+      <div class="card-top">
+        <h3 class="role-name">${escapeHtml(r.role)}</h3>
+        <span class="stamp">${escapeHtml(r.category)}</span>
+      </div>
+      <p class="essence">${escapeHtml(r.essence)}</p>
+      <div class="meta-row"><span class="k">שעות פעילות</span><span>${escapeHtml(r.hours)}</span></div>
+      <div class="meta-row"><span class="k">מתי לפנות</span><span>${escapeHtml(r.whenToContact)}</span></div>
+      ${contactLines}
+    </div>
+  `;
+  }).join('');
+}
+
+function clearSearch(){
+  document.getElementById('search').value = '';
+  render();
+  document.getElementById('search').focus();
+}
+
+document.getElementById('search').addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
